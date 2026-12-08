@@ -1,17 +1,18 @@
 const button=document.querySelector('#surprise-btn'),surprise=document.querySelector('#surprise');
 const closeSurprise=document.querySelector('#close-surprise');
 
-function openSurprise(){
-  surprise.classList.add('show');
-  surprise.style.cssText='position:fixed;z-index:9999;right:50%;top:50%;transform:translate(50%,-50%);width:min(560px,calc(100vw - 24px));max-height:80vh;overflow-y:auto;padding:18px 16px 20px;margin:0;opacity:1;border:1px solid rgba(229,180,202,.55);border-radius:18px;background:linear-gradient(145deg,rgba(43,25,61,.99),rgba(20,11,32,.99));box-shadow:0 24px 100px #05030bee;color:white;backdrop-filter:blur(12px);';
-  if(closeSurprise)closeSurprise.style.cssText='position:absolute;left:10px;top:8px;width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.1);color:white;font-size:24px;cursor:pointer;z-index:10000';
-  button.querySelector('b').textContent='قلب أخوك ياعم';
+function hideSurprise(){
+  surprise.removeAttribute('style');
+  surprise.classList.remove('show');
+  if(closeSurprise)closeSurprise.style.display='none';
+  button.querySelector('b').textContent='رسالة خاصة ليك';
 }
 
-function hideSurprise(){
-  surprise.classList.remove('show');
-  surprise.style.cssText='max-height:0;opacity:0;overflow:hidden;margin:0';
-  button.querySelector('b').textContent='رسالة خاصة ليك';
+function openSurprise(){
+  surprise.removeAttribute('style');
+  surprise.classList.add('show');
+  if(closeSurprise)closeSurprise.style.display='none';
+  button.querySelector('b').textContent='قلب أخوك ياعم';
 }
 
 button.addEventListener('click',()=>surprise.classList.contains('show')?hideSurprise():openSurprise());
